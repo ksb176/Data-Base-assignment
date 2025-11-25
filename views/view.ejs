@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>글 내용 보기</title>
+    <style>
+        body { padding: 20px; font-family: sans-serif; }
+        .post-container { border: 1px solid #ddd; padding: 20px; border-radius: 5px; }
+        .info { border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px; color: #555; font-size: 0.9em; }
+        .content { min-height: 200px; white-space: pre-wrap; }
+        .btn-group { margin-top: 20px; text-align: right; }
+        .btn { padding: 8px 15px; text-decoration: none; border-radius: 4px; color: white; margin-left: 5px; font-size: 0.9rem;}
+        .list-btn { background-color: #6c757d; }
+        .edit-btn { background-color: #ffc107; color: black; }
+        .del-btn { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <h2>📖 게시글 상세 보기</h2>
+    
+    <div class="post-container">
+        <h3><%= post.title %></h3>
+        
+        <div class="info">
+            <span>작성자: <strong><%= post.writer %></strong></span> | 
+            <span>날짜: <%= new Date(post.created_at).toLocaleString() %></span> | 
+            <span>조회수: <%= post.hit %></span>
+        </div>
+
+        <div class="content"><%= post.content %></div>
+    </div>
+
+    <div class="btn-group">
+        <a href="/" class="btn list-btn">목록으로</a>
+        <a href="/edit/<%= post.id %>" class="btn edit-btn">수정</a>
+        <a href="/delete/<%= post.id %>" class="btn del-btn" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</a>
+    </div>
+</body>
+</html>

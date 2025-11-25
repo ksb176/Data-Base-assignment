@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>게시판 목록</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        .btn-write { float: right; margin: 10px; padding: 5px 10px; background: #4CAF50; color: white; text-decoration: none; border-radius: 5px; }
+        a { text-decoration: none; color: black; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h2>📋 자유 게시판</h2>
+
+    <div style="text-align: center; margin-bottom: 10px;">
+        <form action="/" method="GET">
+            <input type="text" name="keyword" placeholder="제목을 검색하세요" 
+                   value="<%= (typeof keyword !== 'undefined') ? keyword : '' %>">
+            <button type="submit">검색</button>
+            <a href="/">전체보기</a>
+        </form>
+    </div>
+
+    <a href="/write" class="btn-write">글쓰기</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th width="10%">번호</th>
+                <th width="50%">제목</th>
+                <th width="15%">작성자</th>
+                <th width="15%">작성일</th>
+                <th width="10%">조회수</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (data.length === 0) { %>
+                <tr>
+                    <td colspan="5">등록된 게시글이 없습니다.</td>
+                </tr>
+            <% } else { %>
+                <% data.forEach(function(post) { %>
+                <tr>
+                    <td><%= post.id %></td>
+                    <td style="text-align: left;">
+                        <a href="/view/<%= post.id %>"><%= post.title %></a>
+                    </td>
+                    <td><%= post.writer %></td>
+                    <td><%= new Date(post.created_at).toLocaleDateString() %></td>
+                    <td><%= post.hit %></td>
+                </tr>
+                <% }); %>
+                <% } %>
+        </tbody>
+    </table>
+</body>
+</html>
